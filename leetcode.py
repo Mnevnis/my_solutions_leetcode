@@ -1,24 +1,52 @@
-## 283 Move zeroes
+### 283 Move zeroes
 
-nums = [1, 0]
-lnght = len(nums)
-l = r = 0
+# nums = [1, 0]
+# lnght = len(nums)
+# l = r = 0
+#
+# while True:
+#     if r == lnght - 1 or l == lnght - 1:
+#         break
+#
+#     if nums[l] == 0:
+#         while r < lnght and nums[r] == 0:
+#             if r == lnght - 1 or l == lnght - 1:
+#                 break
+#             r += 1
+#         nums[l] = nums[r]
+#         nums[r] = 0
+#         l += 1
+#     else:
+#         l += 1
+#         r += 1
+#
+#
+# print(nums)
 
-while True:
-    if r == lnght - 1 or l == lnght - 1:
-        break
+### 88 Merge Sorted Array
 
-    if nums[l] == 0:
-        while r < lnght and nums[r] == 0:
-            if r == lnght - 1 or l == lnght - 1:
-                break
-            r += 1
-        nums[l] = nums[r]
-        nums[r] = 0
-        l += 1
+nums1 = [0]
+m = 0
+nums2 = [1]
+n = 1
+
+p1 = m - 1
+p2 = n - 1
+p = m + n - 1
+
+while p1 >= 0 and p2 >= 0:
+    if nums1[p1] > nums2[p2]:
+        nums1[p] = nums1[p1]
+        p1 -= 1
     else:
-        l += 1
-        r += 1
+        nums1[p] = nums2[p2]
+        p2 -= 1
+    p -= 1
+
+while p2 >= 0:
+    nums1[p] = nums2[p2]
+    p2 -= 1
+    p -= 1
 
 
-print(nums)
+print(nums1)
