@@ -23,30 +23,44 @@
 #
 # print(nums)
 
-### 88 Merge Sorted Array
+# ### 88 Merge Sorted Array
+#
+# nums1 = [0]
+# m = 0
+# nums2 = [1]
+# n = 1
+#
+# p1 = m - 1
+# p2 = n - 1
+# p = m + n - 1
+#
+# while p1 >= 0 and p2 >= 0:
+#     if nums1[p1] > nums2[p2]:
+#         nums1[p] = nums1[p1]
+#         p1 -= 1
+#     else:
+#         nums1[p] = nums2[p2]
+#         p2 -= 1
+#     p -= 1
+#
+# while p2 >= 0:
+#     nums1[p] = nums2[p2]
+#     p2 -= 1
+#     p -= 1
+#
+#
+# print(nums1)
 
-nums1 = [0]
-m = 0
-nums2 = [1]
-n = 1
+### 7 Reverse Integer
 
-p1 = m - 1
-p2 = n - 1
-p = m + n - 1
+def N7_Reverse_Integer():
+    sign = (-1 if str(x)[0] == '-' else 1)
+    n = (str(x)[1:][::-1] if sign == -1 else str(x)[::-1])
+    stavn = '2147483647'
 
-while p1 >= 0 and p2 >= 0:
-    if nums1[p1] > nums2[p2]:
-        nums1[p] = nums1[p1]
-        p1 -= 1
+    if len(n) < len(stavn):
+        return int(n) * sign
+    elif len(n) == len(stavn) and stavn > n:
+        return int(n) * sign
     else:
-        nums1[p] = nums2[p2]
-        p2 -= 1
-    p -= 1
-
-while p2 >= 0:
-    nums1[p] = nums2[p2]
-    p2 -= 1
-    p -= 1
-
-
-print(nums1)
+        return 0
