@@ -72,7 +72,7 @@ def N3_Longest_Substring(s):
     l = lenght = best_lenght = 0
     r = -1
     elems = set()
-gi
+    
     while r < len(s) - 1:
         r += 1
         lenght += 1
