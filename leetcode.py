@@ -66,37 +66,52 @@
 #         return 0
 
 
-### 3. Longest Substring Without Repeating Characters
+# ### 3. Longest Substring Without Repeating Characters
+#
+# def N3_Longest_Substring(s):
+#     l = lenght = best_lenght = 0
+#     r = -1
+#     elems = set()
+#
+#     while r < len(s) - 1:
+#         r += 1
+#         lenght += 1
+#         right_letter = s[r]
+#         if right_letter not in elems:
+#             if lenght > best_lenght:
+#                 best_lenght = lenght
+#             elems.add(right_letter)
+#         elif right_letter in elems:
+#             left_letter = s[l]
+#             while True:
+#                 if left_letter != right_letter:
+#                     elems.remove(left_letter)
+#                     l += 1
+#                     lenght -= 1
+#                     left_letter = s[l]
+#                 else:
+#                     l += 1
+#                     lenght -= 1
+#                     break
+#         if lenght > best_lenght:
+#             best_lenght = lenght
+#
+#     return best_lenght
+#
+# s = "pwwkew"
+# print(N3_Longest_Substring(s))
 
-def N3_Longest_Substring(s):
-    l = lenght = best_lenght = 0
-    r = -1
-    elems = set()
-    
-    while r < len(s) - 1:
-        r += 1
-        lenght += 1
-        right_letter = s[r]
-        if right_letter not in elems:
-            if lenght > best_lenght:
-                best_lenght = lenght
-            elems.add(right_letter)
-        elif right_letter in elems:
-            left_letter = s[l]
-            while True:
-                if left_letter != right_letter:
-                    elems.remove(left_letter)
-                    l += 1
-                    lenght -= 1
-                    left_letter = s[l]
-                else:
-                    l += 1
-                    lenght -= 1
-                    break
-        if lenght > best_lenght:
-            best_lenght = lenght
+### 27. Remove Element
 
-    return best_lenght
+def N27_Remove_Element(nums, val):
+    k = 0
+    for i in range(0, len(nums)):
+        if nums[i] != val:
+            nums[k] = nums[i]
+            k += 1
+    return k
 
-s = "pwwkew"
-print(N3_Longest_Substring(s))
+
+nums = [0, 1, 2, 2, 3, 0, 4, 2]
+val = 2
+print(N27_Remove_Element(nums, val))
