@@ -51,16 +51,52 @@
 #
 # print(nums1)
 
-### 7 Reverse Integer
+# ### 7 Reverse Integer
+#
+# def N7_Reverse_Integer():
+#     sign = (-1 if str(x)[0] == '-' else 1)
+#     n = (str(x)[1:][::-1] if sign == -1 else str(x)[::-1])
+#     stavn = '2147483647'
+#
+#     if len(n) < len(stavn):
+#         return int(n) * sign
+#     elif len(n) == len(stavn) and stavn > n:
+#         return int(n) * sign
+#     else:
+#         return 0
 
-def N7_Reverse_Integer():
-    sign = (-1 if str(x)[0] == '-' else 1)
-    n = (str(x)[1:][::-1] if sign == -1 else str(x)[::-1])
-    stavn = '2147483647'
 
-    if len(n) < len(stavn):
-        return int(n) * sign
-    elif len(n) == len(stavn) and stavn > n:
-        return int(n) * sign
-    else:
-        return 0
+### 3. Longest Substring Without Repeating Characters
+
+def N3_Longest_Substring(s):
+    l = lenght = best_lenght = 0
+    r = -1
+    elems = set()
+gi
+    while r < len(s) - 1:
+        r += 1
+        lenght += 1
+        right_letter = s[r]
+        if right_letter not in elems:
+            if lenght > best_lenght:
+                best_lenght = lenght
+            elems.add(right_letter)
+        elif right_letter in elems:
+            left_letter = s[l]
+            while True:
+                if left_letter != right_letter:
+                    elems.remove(left_letter)
+                    l += 1
+                    lenght -= 1
+                    left_letter = s[l]
+                else:
+                    l += 1
+                    lenght -= 1
+                    break
+        if lenght > best_lenght:
+            best_lenght = lenght
+
+    return best_lenght
+
+s = "pwwkew"
+print(N3_Longest_Substring(s))
