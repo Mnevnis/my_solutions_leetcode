@@ -101,17 +101,36 @@
 # s = "pwwkew"
 # print(N3_Longest_Substring(s))
 
-### 27. Remove Element
+# ### 27. Remove Element
+#
+# def N27_Remove_Element(nums, val):
+#     k = 0
+#     for i in range(0, len(nums)):
+#         if nums[i] != val:
+#             nums[k] = nums[i]
+#             k += 1
+#     return k
+#
+#
+# nums = [0, 1, 2, 2, 3, 0, 4, 2]
+# val = 2
+# print(N27_Remove_Element(nums, val))
 
-def N27_Remove_Element(nums, val):
-    k = 0
-    for i in range(0, len(nums)):
-        if nums[i] != val:
-            nums[k] = nums[i]
-            k += 1
-    return k
 
+### 9. Palindrome Number
 
-nums = [0, 1, 2, 2, 3, 0, 4, 2]
-val = 2
-print(N27_Remove_Element(nums, val))
+def N9_Palindrome_Number(x):
+    length = len(str(x))
+    xstr = str(x)
+    if length % 2 == 0:
+        for i in range(length // 2 + 1):
+            if xstr[i] != xstr[-i - 1]:
+                return False
+        return True
+    else:
+        for i in range(length // 2):
+            if xstr[i] != xstr[-i - 1]:
+                return False
+            return True
+
+print(N9_Palindrome_Number(10001))
