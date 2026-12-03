@@ -1,4 +1,6 @@
 ### 283 Move zeroes
+from string import digits
+
 
 # nums = [1, 0]
 # lnght = len(nums)
@@ -117,20 +119,39 @@
 # print(N27_Remove_Element(nums, val))
 
 
-### 9. Palindrome Number
+# ### 9. Palindrome Number
+#
+# def N9_Palindrome_Number(x):
+#     length = len(str(x))
+#     xstr = str(x)
+#     if length % 2 == 0:
+#         for i in range(length // 2 + 1):
+#             if xstr[i] != xstr[-i - 1]:
+#                 return False
+#         return True
+#     else:
+#         for i in range(length // 2):
+#             if xstr[i] != xstr[-i - 1]:
+#                 return False
+#             return True
+#
+# print(N9_Palindrome_Number(10001))
 
-def N9_Palindrome_Number(x):
-    length = len(str(x))
-    xstr = str(x)
-    if length % 2 == 0:
-        for i in range(length // 2 + 1):
-            if xstr[i] != xstr[-i - 1]:
-                return False
-        return True
-    else:
-        for i in range(length // 2):
-            if xstr[i] != xstr[-i - 1]:
-                return False
-            return True
+### 66. Plus One
 
-print(N9_Palindrome_Number(10001))
+def N66_Plus_One(digits) -> list:
+    for i in range(len(digits) - 1, -1, -1):
+        if (i == 0) and digits[i] + 1 == 10:
+            digits[i] = 0
+            digits[:] = [1] + digits
+            return digits
+        elif digits[i] + 1 == 10:
+            digits[i] = 0
+            continue
+        else:
+            digits[i] += 1
+            return digits
+    return digits
+
+digits = [1, 2, 3]
+print(N66_Plus_One(digits))
