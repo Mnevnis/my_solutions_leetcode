@@ -137,21 +137,39 @@ from string import digits
 #
 # print(N9_Palindrome_Number(10001))
 
-### 66. Plus One
+# ### 66. Plus One
+#
+# def N66_Plus_One(digits) -> list:
+#     for i in range(len(digits) - 1, -1, -1):
+#         if (i == 0) and digits[i] + 1 == 10:
+#             digits[i] = 0
+#             digits[:] = [1] + digits
+#             return digits
+#         elif digits[i] + 1 == 10:
+#             digits[i] = 0
+#             continue
+#         else:
+#             digits[i] += 1
+#             return digits
+#     return digits
+#
+# digits = [1, 2, 3]
+# print(N66_Plus_One(digits))
 
-def N66_Plus_One(digits) -> list:
-    for i in range(len(digits) - 1, -1, -1):
-        if (i == 0) and digits[i] + 1 == 10:
-            digits[i] = 0
-            digits[:] = [1] + digits
-            return digits
-        elif digits[i] + 1 == 10:
-            digits[i] = 0
-            continue
-        else:
-            digits[i] += 1
-            return digits
-    return digits
+### 204. Count Primes
 
-digits = [1, 2, 3]
-print(N66_Plus_One(digits))
+def N204_Count_Primes(n):
+    def is_prime(n):
+        for j in range(2, int(n ** 0.5) + 1):
+            if n % j == 0 and n != j:
+                return False
+        return True
+
+    c = 0
+    for i in range(2, n):
+        if is_prime(i):
+            c += 1
+    return c
+
+n = 1
+print(N204_Count_Primes(n))
